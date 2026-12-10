@@ -1,4 +1,9 @@
 const SESSION_KEY = 'event-ticketing-session';
+const SESSION_CHANGE_EVENT = 'event-ticketing:sessionchange';
+
+function notifySessionChange() {
+  window.dispatchEvent(new Event(SESSION_CHANGE_EVENT));
+}
 
 export function getSession() {
   const stored = localStorage.getItem(SESSION_KEY);
@@ -33,8 +38,10 @@ export function saveSession(session) {
     token: session.token,
     user: { id: session.user.id, email: session.user.email, role: session.user.role }
   }));
+  notifySessionChange();
 }
 
 export function clearSession() {
   localStorage.removeItem(SESSION_KEY);
+  notifySessionChange();
 }

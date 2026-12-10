@@ -6,7 +6,7 @@ import {
   unpublishEvent
 } from '../api.js';
 import { el, formatDate, formatPrice } from '../ui.js';
-import { clearSession, getToken, getSessionUser } from '../session.js';
+import { getToken, getSessionUser } from '../session.js';
 
 const eventForm = document.querySelector('#event-form');
 const eventFormStatus = document.querySelector('#event-form-status');
@@ -139,11 +139,6 @@ eventForm.addEventListener('submit', async (submitEvent) => {
   } finally {
     setFormLoading(eventForm, false, 'Create draft event');
   }
-});
-
-document.querySelector('#logout').addEventListener('click', () => {
-  clearSession();
-  location.assign('/login.html');
 });
 
 render();
