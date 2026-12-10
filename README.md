@@ -78,6 +78,27 @@ node --version
 npm test
 ```
 
+For portfolio demo data, run this from the project root:
+
+```powershell
+npm run seed
+```
+
+The seed creates or reuses three demo accounts and three published events with
+two ticket tiers each. It prints demo-only login details, refreshes the demo
+event dates each time, and does not delete existing records. If one of the
+demo email addresses already exists with a different password or role, the
+seed stops without changing that account. For an isolated demo database, set
+`DB_PATH` before running the seed and keep it set when starting the app:
+
+These pre-written demo events are added to the database only when you run
+`npm run seed`. They will not appear in the app if you skip this command.
+
+```powershell
+$env:DB_PATH = 'data\portfolio-demo.sqlite'
+npm run seed
+```
+
 The server requires two different secrets, each at least 32 characters. Generate them in the same PowerShell terminal where you will run the server:
 
 ```powershell
@@ -107,8 +128,8 @@ If it is lower, install the current LTS from https://nodejs.org and open a new t
 ### 2. Get the code
 
 ```bash
-git clone https://github.com/Acedigitals/GROUP-128-DSA-CAPSTONE-PROJECT.git
-cd GROUP-128-DSA-CAPSTONE-PROJECT
+git clone https://github.com/Acedigitals/event-ticketing-api.git
+cd event-ticketing-api
 ```
 
 There is nothing to `npm install`; the project has no npm package dependencies.
