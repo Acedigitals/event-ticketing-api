@@ -7,12 +7,11 @@ import {
   pay
 } from '../api.js';
 import { el, formatPrice } from '../ui.js';
-import { clearSession, getToken } from '../session.js';
+import { getToken } from '../session.js';
 
 const list = document.querySelector('#ticket-list');
 const status = document.querySelector('#tickets-status');
 const offers = document.querySelector('#waitlist-offers');
-const logout = document.querySelector('#logout');
 let countdownTimers = [];
 
 function createTicketQr(code, reference) {
@@ -179,10 +178,5 @@ async function render() {
     status.textContent = error.message;
   }
 }
-
-logout.addEventListener('click', () => {
-  clearSession();
-  location.assign('/login.html');
-});
 
 render();

@@ -10,8 +10,10 @@
     <header class="site-header">
       <a class="brand" href="/">Event Ticketing</a>
       <nav class="site-nav" aria-label="Account">
+        <a href="/login.html" data-auth-login>Login / Sign up</a>
         <a href="/tickets.html">My tickets</a>
         <a href="/organizer.html">Organizer</a>
+        <button id="logout" class="link-button" data-auth-logout type="button" hidden>Log out</button>
       </nav>
     </header>
     <main class="container auth-grid">
@@ -44,6 +46,7 @@
         <p id="signup-status" class="status" role="status" aria-live="polite"></p>
       </section>
     </main>
+    <script type="module" src="/js/navigation.js"></script>
     <script type="module" src="/js/pages/login.js"></script>
   </body>
 </html>
