@@ -26,6 +26,8 @@
 
 This is a local project; it is not deployed.
 
+[Watch the 2-minute demo](https://youtu.be/-pTh4N-yRLc)
+
 ## Current functionality
 
 | Role | What they can do |
